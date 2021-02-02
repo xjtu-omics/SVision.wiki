@@ -9,6 +9,4 @@ SVision is designed for detecting from actual sequence, including sequenced read
 # Running SVision
 
 # Output formats
-
-# Parameter selections
-see details in the [Parameters] page.
+see details in the [Output format](https://github.com/xjtu-omics/SVision/wiki/Output-format) page.
