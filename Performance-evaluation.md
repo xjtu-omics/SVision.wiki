@@ -6,11 +6,11 @@ Support read number are 2, 3, 5 and 8 from left to right figures, respectively.
 
 #### 1. Performance of region match
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/csv_region_match.png" alt="CSV region match" width="80%" height="80%" align=center/>
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/csv_region_match.png" alt="CSV region match" align=center/>
 
 #### 2. Performance of exact match
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/csv_exact_match.png" alt="CSV exact match" width="80%" height="80%" align=center/>
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/csv_exact_match.png" alt="CSV exact match" align=center/>
 
 ### SV caller benchmarking with GIAB pipeline
 
