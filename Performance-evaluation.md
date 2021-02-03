@@ -25,11 +25,11 @@ All callers run under default parameters, SVision uses *-s 5* in the comparison.
 
 ### SV caller benchmarking with PAV calls
 
-#### 1. Performance evaluated of different size scale
+#### 1. Performance evaluated at different size scale
 
 <img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance_on_pavs_diff_size.png" alt="PAV different size" width="80%" height="80%" align=center/>
 
-#### 2. Performance evaluated of different support read
+#### 2. Performance evaluated at different support read
 
 <img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance_on_pavs_diff_sr.png" alt="PAV different sr" width="80%" height="80%" align=center/>
 
