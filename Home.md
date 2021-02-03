@@ -8,5 +8,38 @@ SVision is designed for detecting from actual sequence, including sequenced read
 
 # Running SVision
 
+#### Usage
+```
+SVision [parameters] -o <output path> -b <input bam path> -g <reference> -m <model path>
+```
+
+#### General parameters
+
+```
+-s <int> minimum support read number for a valid call (default=1)
+
+-c <string> Specific region for detection (chr1:xxx-xxx or 1:xxx-xxx)
+
+--min_sv_size <int> minimum SV size to detect (default=50)
+
+--max_sv_size <int> maximum SV size to detect (default=1000000)
+
+--partition_max_distance <int> maximum distance to partition signatures (default=5000)
+
+--cluster_max_distance <float> Clustering maximum distance for a partition (default=0.3)
+```
+
+
+#### Additional modules for detection
+
+```
+--hash_table <False> activate hash table based alignment for unmapped sequence.
+
+--report_graph <False> report graph representations of complex structural variants.
+
+--contig <False> activate contig calling mode.
+```
+
+
 # Output formats
 see details in the [Output format](https://github.com/xjtu-omics/SVision/wiki/Output-format) page.
