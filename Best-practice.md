@@ -1,1 +1,35 @@
 # Best practices for using SVision
+
+### CSV detection under different support reads
+
+Support read number are 2, 3, 5 and 8 from left to right figures, respectively.
+
+#### 1. Performance of region match
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/csv_region_match.png" alt="CSV region match" width="80%" height="80%" align=center/>
+
+#### 2. Performance of exact match
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/csv_exact_match.png" alt="CSV exact match" width="80%" height="80%" align=center/>
+
+### SV caller benchmarking with GIAB pipeline
+
+All callers run under default parameters, SVision uses *-s 5* in the comparison.
+
+#### 1. Performance evaluated with HG002 ONT data
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/HG002_ONT_benchmarks.png" alt="HG002 ONT" width="80%" height="80%" align=center/>
+
+#### 2. Performance evaluated with HG002 HiFi data
+
+
+### SV caller benchmarking with PAV calls
+
+#### 1. Performance evaluated of different size scale
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance_on_pavs_diff_size.png" alt="PAV different size" width="80%" height="80%" align=center/>
+
+#### 2. Performance evaluated of different support read
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance_on_pavs_diff_sr.png" alt="PAV different sr" width="80%" height="80%" align=center/>
+
