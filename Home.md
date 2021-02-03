@@ -7,7 +7,7 @@ SVision is designed for genome structural variants detection from either reads o
 
 SVision is designed for detecting from actual sequence, including sequenced reads from different platforms and assembled contigs.
 
-Additional performance comparison of SVision is listed in [Performance](https://github.com/xjtu-omics/SVision/wiki/Performance-evaluation) page.
+Additional performance comparison of SVision is listed in [Performance evaluation](https://github.com/xjtu-omics/SVision/wiki/Performance-evaluation) page.
 
 # Running SVision
 
