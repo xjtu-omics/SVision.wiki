@@ -4,7 +4,10 @@ Welcome to the SVision wiki!
 SVision is designed for genome structural variants detection from either reads or contigs, especially for complex structural variants detection. In particularly, SVision adopts the targeted multi-object recognition deep neural networks, detecting and characterizing structural variants from sequence similarity images. Meanwhile, SVision uses a graph data structure to depict and compare complex structural variants based on similarity images.
 
 # Scopes of SVision
+
 SVision is designed for detecting from actual sequence, including sequenced reads from different platforms and assembled contigs.
+
+Additional performance comparison of SVision is listed in [Performance](https://github.com/xjtu-omics/SVision/wiki/Performance-evaluation) page.
 
 # Running SVision
 
@@ -39,8 +42,6 @@ SVision [parameters] -o <output path> -b <input bam path> -g <reference> -m <mod
 
 --contig <False> activate contig calling mode.
 ```
-
-See more details in [Best practices](https://github.com/xjtu-omics/SVision/wiki/Best-practice) page.
 
 # Output formats
 see details in the [Output format](https://github.com/xjtu-omics/SVision/wiki/Output-format) page.
