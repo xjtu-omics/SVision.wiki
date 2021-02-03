@@ -40,6 +40,7 @@ SVision [parameters] -o <output path> -b <input bam path> -g <reference> -m <mod
 --contig <False> activate contig calling mode.
 ```
 
+See more details in [Best practices](https://github.com/xjtu-omics/SVision/wiki/Best-practice) page.
 
 # Output formats
 see details in the [Output format](https://github.com/xjtu-omics/SVision/wiki/Output-format) page.
