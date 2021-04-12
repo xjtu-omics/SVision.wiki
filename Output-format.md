@@ -18,10 +18,14 @@ SVision adopts the standard VCF format with extra info columns. The output VCF h
 ## INFO=<ID=GraphID,Number=1,Type=String,Description="The corresponding graph id of CSV representation">
 ```
 
-Example of a SVision call from HG00733
+Examples of a SVision call from HG00733
 
 ```
-
+## SV
+chr22   10710931        2       N       <SV>    100     Covered END=10711691;SVLEN=760;SVTYPE=DEL;SUPPORT=38;BKPS=DEL:759-10710929-10711689;GraphID=-1        GT:DR:DV        0/0:134:38
+## CSV
+chr22   10719803        13_2    N       <CSV>   99      Covered END=10725443;SVLEN=5640;SVTYPE=DEL+DUP;SUPPORT=1;BKPS=DEL:5104-10720572-10725676,DUP:265-10719561-10719826;GraphID=2        GT:DR:DV        0/0:999:1
 ```
 
 ### Graph rGFA format
+For each CSV, SVision created its graph representation based on the [rGFA](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md) format.
