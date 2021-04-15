@@ -50,7 +50,10 @@ L	I4	+	S1	+	0M	SR:i:0
 
 ```
 
-#### Equivalent CSV graph
+#### CSV graph comparison
 
 In SVision, we introduce a method to compute equivalent CSV graphs, and the example below belongs to same CSV type according to the method.
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/identical_csv_type.png" alt="identical CSV graph" width="70%" height="70%" align=center/>
+
 
