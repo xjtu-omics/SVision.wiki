@@ -33,6 +33,12 @@ All callers run under default parameters, SVision uses *-s 5* in the comparison.
 
 <img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance_on_pavs_diff_sr.png" alt="PAV different sr" width="80%" height="80%" align=center/>
 
+#### 3. SV size distribution of HG00733
+
+The left panel is the SV size distribution of SVision, the right one is for PAV calls.
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/pav_svision_size_1k_10k.png" alt="PAV different sr" width="80%" height="80%" align=center/>
+
 ### Manually inspections of CSVs from HG00733
 
 All similarity images for 2,183 CSVs are available at: https://drive.google.com/file/d/1yZL2NnJYiwig3MFGBnXY7b-Dg_HD6giV/view?usp=sharing
