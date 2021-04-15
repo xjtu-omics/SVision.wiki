@@ -1,7 +1,7 @@
 # SVision outputs
 SVision uses the standard VCF format to save detected structural variants and an extra rGFA formatted file to save the graph representation of detected complex structural variants.
 
-## VCF formats
+## VCF
 SVision adopts the standard VCF format with extra info columns. The output VCF header is listed below:
 
 ```
@@ -47,7 +47,6 @@ L	I1	+	I2	-	0M	SR:i:0
 L	I2	-	I3	+	0M	SR:i:0
 L	I3	+	I4	+	0M	SR:i:0
 L	I4	+	S1	+	0M	SR:i:0
-
 ```
 
 #### CSV graph comparison
