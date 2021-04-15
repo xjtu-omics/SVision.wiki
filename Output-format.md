@@ -50,7 +50,7 @@ L	I4	+	S1	+	0M	SR:i:0
 
 ```
 
-#### Graph isomorphic
+#### Equivalent CSV graph
 
 In SVision, we introduce a method to compute equivalent CSV graphs, and the example below belongs to same CSV type according to the method.
 
