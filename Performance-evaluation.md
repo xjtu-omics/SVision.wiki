@@ -41,5 +41,5 @@ The left panel is the SV size distribution of SVision, the right one is for PAV 
 
 ### Manually inspections of CSVs from HG00733
 
-All similarity images for 2,183 CSVs are available at: https://drive.google.com/file/d/1yZL2NnJYiwig3MFGBnXY7b-Dg_HD6giV/view?usp=sharing
+All similarity images for 195 CSVs are available at: https://drive.google.com/file/d/1yZL2NnJYiwig3MFGBnXY7b-Dg_HD6giV/view?usp=sharing
 
