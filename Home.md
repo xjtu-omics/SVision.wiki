@@ -11,7 +11,7 @@ Additional performance comparison of SVision is listed in [Performance evaluatio
 
 # Running SVision
 
-#### Usage
+### Detection
 
 Please first download the trained model at https://drive.google.com/drive/folders/1j74IN6kPKEx9hy3aENx3zHYPUnyYWGvj?usp=sharing
 
@@ -19,32 +19,58 @@ Please first download the trained model at https://drive.google.com/drive/folder
 SVision [parameters] -o <output path> -b <input bam path> -g <reference> -m <model path>
 ```
 
-#### General parameters
+SVision produces three files and GFA file for CSVs with ```--report_graph``` activated:
 
+1.```sampleName.graph.vcf```: Detect SVs of a given sample (sampleName) in VCF format
+
+2.```sampleName.graph_exactly_match.txt```: Unique CSV graphs under the exact graph topology match criteria
+
+3.```sampleName.graph_symmetry_match.txt```: Topological symmetric graphs reported by SVision
+
+4.```CSV.gfa```: The graph representation for each CSV event under ./graph directory
+
+### Filtering
+
+Please install required package in your conda environment for this step.
 ```
--s <int> minimum support read number for a valid call (default=1)
-
--c <string> Specific region for detection (chr1:xxx-xxx or 1:xxx-xxx)
-
---min_sv_size <int> minimum SV size to detect (default=50)
-
---max_sv_size <int> maximum SV size to detect (default=1000000)
-
---partition_max_distance <int> maximum distance to partition signatures (default=5000)
-
---cluster_max_distance <float> Clustering maximum distance for a partition (default=0.3)
-```
-
-
-#### Additional modules for detection
-
-```
---hash_table <False> activate hash table based alignment for unmapped sequence.
-
---report_graph <False> report graph representations of complex structural variants.
-
---contig <False> activate contig calling mode.
+conda install -c anaconda pandas
+pip install intervaltree
 ```
 
-# Output formats
-see details in the [Output format](https://github.com/xjtu-omics/SVision/wiki/Output-format) page.
+#### Usage
+
+```
+usage: SVisionFilter.py [-h] [-v VCF] [-g GRAPH] [-r REF] [-o OUTDIR] [-i ID]
+                        [--region REGION] [--min_sr MIN_SR]
+                        [--max_sv_size MAX_SV_SIZE]
+
+This is used to filter raw SVision calls and collects high-quality CSVs, 
+which is consisted of (default settings used to produce results in the publication):
+ 1. SV length between 50bp and 100Kbp.
+ 2. SV supported by at least 5 reads.                                    
+ 3. SV detected in gapped regions.
+ 4. SV detected in low mapping quality regions, such as centromere specified by --region parameter.
+ 5. SV of partial graph representation because of read length limitation.
+ 6. CSV graph indicate insertion associated duplication events, indicating by -i parameter.
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+Required parameters:
+  -v VCF                Raw SVision callset in VCF format
+  -g GRAPH              Exactly matched graphs obtained from SVision output
+  -r REF                Path to the reference file in .fa or .fasta format
+  -o OUTDIR             Output directory of filtered calls and CSVs
+  -i ID                 Comma separated graph id to exclude. (e.g 0,4)
+
+Optional parameters:
+  --region REGION       Path to the BED file of exclude regions
+  --min_sr MIN_SR       Filtering calls by supporting reads (default: 5)
+  --max_sv_size MAX_SV_SIZE
+                        Maximum calls size to include (default: 100000)
+```
+
+# Output format
+Please refer [output format](https://github.com/xjtu-omics/SVision/wiki/Output-format) page for all results produced by SVision.
+
+
