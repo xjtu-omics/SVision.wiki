@@ -2,37 +2,52 @@
 SVision uses the standard VCF format to save detected structural variants and an extra rGFA formatted file to save the graph representation of detected complex structural variants.
 
 ## VCF
-SVision adopts the standard VCF format with extra info columns. The output VCF header is listed below:
+SVision adopts the standard VCF format with extra info columns. Some important info columns are listed as below:
+
+The SV ```ID``` column is given in the format of ```a_b```, where ```b``` indicates site ```a``` contains other type of SVs. 
+
+Filters used in the output.
+
+```Covered```: The entire SV is spanned by long-reads, producing the most confident calls.
+
+```Uncovered```: SV is partially spanned by long-reads, i.e. reads spanning one of the breakpoints.
+
+```Clustered```: SV is partially spanned by long-reads, but can be spanned through reads clusters.
+
+We add extra attributes in the ```INFO``` column of VCF format for SVision detected structural variants.
+
+```BRPKS```: The CNN recognized internal structure of CSVs through tMOR.
+
+```GraphID```: The graph index used to indicate the graph structure, which requires ```--graph``` and is obtained by calculating isomorphic graphs. 
+The ID for simple SVs is -1. 
+
+```GraphBRPKS```: The breakpoint induced from CSV graph, which requires ```--graph``` and is not applicable to events of 'GraphID=-1' 
+
+
+Example of a SVision CSV call from the demo data
 
 ```
-## ALT=<ID=SV, Description="Simple SVs">
-## ALT=<ID=CSV, Description="Complex or nested SVs">
-## FILTER=<ID=Covered,Description="SV spanned by reads">
-## FILTER=<ID=Uncovered,Description="SV partially spanned by reads">
-## FILTER=<ID=Clustered,Description="SV partially spanned by reads, but can be clustered with other variant">
-## INFO=<ID=END,Number=1,Type=Integer,Description="End position of the SV described in this region">
-## INFO=<ID=SVLEN,Number=1,Type=Integer,Description="Difference in length between REF and ALT alleles">
-## INFO=<ID=BKPS,Number=.,Type=String,Description="Possible SV breakpoints in this region">
-## INFO=<ID=SVTYPE,Number=1,Type=String,Description="Possible SV type in this region">
-## INFO=<ID=VAF,Number=1,Type=String,Description="SV allele fraction">
-## INFO=<ID=GraphID,Number=1,Type=String,Description="The corresponding graph id of CSV representation">
+chr9	74283222	4	N	<CSV>	0	Covered	END=74283473;SVLEN=251;SVTYPE=INS+INV;SUPPORT=12;BKPS=INS:1803-74283224-74283473,INV:157-74283222-74283379;READS=m54329U_190827_173812/67436872/ccs,m54329U_190615_010947/36833505/ccs,m54329U_190701_222759/20252964/ccs,m54329U_190617_231905/171966566/ccs,m54329U_190629_180018/105841132/ccs,m54329U_190701_222759/158597755/ccs,m54329U_190827_173812/141232071/ccs,m54329U_190617_231905/155256326/ccs,m54329U_190629_180018/77990008/ccs,m54329U_190617_231905/67109556/ccs,m54329U_190701_222759/118031725/ccs,m54329U_190701_222759/126223937/ccs;GraphID=0;GraphBRKPS=74283222,74283380,74265744,74283473	GT:DR:D./.:12:28
 ```
 
-Examples of a SVision call from HG00733
+## CSV graph 
 
-```
-## SV
-chr22   10710931        2       N       <SV>    100     Covered END=10711691;SVLEN=760;SVTYPE=DEL;SUPPORT=38;BKPS=DEL:759-10710929-10711689;GraphID=-1        GT:DR:DV        0/0:134:38
-## CSV
-chr22   10719803        13_2    N       <CSV>   99      Covered END=10725443;SVLEN=5640;SVTYPE=DEL+DUP;SUPPORT=1;BKPS=DEL:5104-10720572-10725676,DUP:265-10719561-10719826;GraphID=2        GT:DR:DV        0/0:999:1
-```
+### CSV graph comparison
 
-## CSV graph
+SVision classify the graph of each CSV instances by comparing their graph topologies. This requires the ```--graph``` and ```--qname``` parameter activated.
+It will create two text (.txt) file along with the VCF output.
 
-#### Format
+1. ```sample.graph_exactly_match.txt```: Unique graphs for all CSV instances, i.e. graphs of identical structures.
+2. ```sample.graph_symmetry_match.txt```: Topological similar graph found from unique graphs, i.e. isomorphic graphs.
 
-For each CSV, SVision created its graph representation based on the [rGFA](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md) format (example listed as below). 
+Examples of two isomorphic graphs, representing different CSV events of the same type.
 
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/identical_csv_type.png" alt="identical CSV graph" width="70%" height="70%" align=center/>
+
+### Graph format
+
+The below example is an CSV in rGFA format (node sequence is omitted for display purpose), which is detected by SVision at chr11:99,819,283-99,820,576 in HG00733. 
+The graph output is saved in separated files for each CSV events.
 
 ```
 S	S1	SN:Z:chr11	SO:i:99819338	SR:i:0	LN:i:2990
@@ -49,10 +64,33 @@ L	I3	+	I4	+	0M	SR:i:0
 L	I4	+	S1	+	0M	SR:i:0
 ```
 
-#### CSV graph comparison
+Besides the information included in standard [rGFA](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md) format, 
+we add another ```DP:S``` column to indicate sequence with detected origins via local realignment, 
+such as node ```I2``` is duplicated from node ```S1```. 
 
-In SVision, we introduce a method to compute equivalent CSV graphs, and the example below belongs to same CSV type according to the method.
+### Graph genotyping
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/identical_csv_type.png" alt="identical CSV graph" width="70%" height="70%" align=center/>
+**Note**: This is a post-processing step that tries to validate the detected CSVs. 
 
+**Step1: Extract HiFi raw reads**
 
+```
+samtools view -b HG00733.ngmlr.sorted.bam chr11:99810000-99830000 > tmp.bam
+samtools fasta tmp.bam > tmp.fasta
+```
+
+**Step2: Align with GraphAligner**
+
+Please check [GraphAligner](https://github.com/maickrau/GraphAligner) for the detailed usage.
+
+```
+GraphAligner -g chr11-99819283-99820576.gfa -f tmp.fasta -a aln.gaf -x vg
+```
+
+Example of CSV path supporting reads
+
+```
+m54329U_190827_173812/140708091/ccs     21668   0       21668   +       >S0>I0>I1<I2>I3>I4>S1
+m54329U_190617_231905/88145984/ccs      13612   0       13612   +       >S0>I0>I1<I2>I3>I4>S1
+m54329U_190617_231905/88145984/ccs      13612   0       13612   +       >S0>I0>I1<I2>I3>I4>S1
+```
