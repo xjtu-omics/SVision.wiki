@@ -42,7 +42,7 @@ It will create two text (.txt) file along with the VCF output.
 
 Examples of two isomorphic graphs, representing different CSV events of the same type.
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/identical_csv_type.png" alt="identical CSV graph" width="70%" height="70%" align=center/>
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/example_isomorphic_graphs.png" alt="identical CSV graph" width="30%" height="30%" align=center/>
 
 ### Graph format
 
