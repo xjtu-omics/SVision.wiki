@@ -14,9 +14,13 @@ Support read number are 2, 3, 5 and 8 from left to right figures, respectively.
 
 ## SV caller benchmarking with GIAB pipeline
 
+We followed the procedure used in [CuteSV](https://github.com/tjiangHIT/sv-benchmark) to evaluate the detection of simple SVs from HG002. The performance is shown in the figure below.
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/HG002_benchmark.pdf" align=center/>
+
 ## Benchmarking with PAV calls
 
-SVision is directly applicable to assembled genomes due to image coded sequence differences. Here we show the demo about running and benchmarking with the most recently published [PAV](https://science.sciencemag.org/content/372/6537/eabf7117) calls made by [PAV caller] (https://github.com/EichlerLab/pav). This demo is from our HG00733 PAV benchmarking.
+SVision is directly applicable to assembled genomes due to image coded sequence differences. Here we show the demo about running and benchmarking with the most recently published [PAV](https://science.sciencemag.org/content/372/6537/eabf7117) calls made by [PAV caller](https://github.com/EichlerLab/pav). 
 
 ### Get data
 
@@ -25,7 +29,7 @@ SVision is directly applicable to assembled genomes due to image coded sequence 
 2. Download the [phased assemblies](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/release/v1.0/assemblies/20200628_HHU_assembly-results_CCS_v12/assemblies/phased/)
 
 3. Download the PAV calls:
-We are using the [freeze2 calls](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20200728_Freeze2_PAV_PBSV/pav/hifi/HG00733/bed/) in the performance benchmarking. The PAV [insertion](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20200728_Freeze2_PAV_PBSV/pav/hifi/HG00733/bed/HG00733_hifi_sv_ins.bed.gz) and [deletion](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20200728_Freeze2_PAV_PBSV/pav/hifi/HG00733/bed/HG00733_hifi_sv_del.bed.gz) calls are used.
+we are using the [freeze2 calls](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20200728_Freeze2_PAV_PBSV/pav/hifi/) in the performance benchmarking for NA12878 and HG00733. 
 
 ### Sequence alignment
 
@@ -35,7 +39,7 @@ Contig alignment with minimap2, key parameters are shown below:
 -x asm20 -m 10000 -z 10000,50 -r 50000 --end-bonus=100 --secondary=no -a --eqx -Y -O 5,56 -E 4,1 -B 5
 ```
 
-HiFi reads aligned with pbmm2 ```--preset CCS -L 0.1 -c 0```
+HiFi reads are also aligned with minimap2 ```--preset CCS -L 0.1 -c 0```
 
 ### Calling and benchmarking
 
@@ -59,12 +63,12 @@ bedtools intersect -c -a pav.bed -b svision.bed -f 0.5 -r
 
 The benchmarking results can be found at [performance evaluation](https://github.com/xjtu-omics/SVision/wiki/Performance-evaluation) page.
 
+### Performance of NA12878
 
-We followed the benchmarking workflow provided by [cutesv](https://github.com/tjiangHIT/sv-benchmark). All callers run under default parameters, and used *-s 5* in the comparison. 
 
-### SV caller benchmarking with PAV calls
+### Performance of HG00733
 
-#### 1. SV size distribution of HG00733
+#### 1. SV size distribution
 
 The left panel is the SV size distribution of SVision, the right one is for PAV calls.
 
