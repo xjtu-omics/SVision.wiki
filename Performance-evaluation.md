@@ -29,7 +29,7 @@ SVision is directly applicable to assembled genomes due to image coded sequence 
 2. Download the [phased assemblies](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/release/v1.0/assemblies/20200628_HHU_assembly-results_CCS_v12/assemblies/phased/)
 
 3. Download the PAV calls:
-we are using the [freeze2 calls](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20200728_Freeze2_PAV_PBSV/pav/hifi/) in the performance benchmarking for NA12878 and HG00733. 
+we are using the [freeze2 calls](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20200728_Freeze2_PAV_PBSV/pav/hifi/) published by HGSVC in the performance benchmarking for NA12878 and HG00733. 
 
 ### Sequence alignment
 
