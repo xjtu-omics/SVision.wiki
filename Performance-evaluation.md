@@ -65,6 +65,9 @@ The benchmarking results can be found at [performance evaluation](https://github
 
 ### Performance of NA12878
 
+#### Evaluating with PAV calls at different SV range
+
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/NA12878_pav_evaluation.pdf" alt="PAV different sr" width="80%" height="80%" align=center/>
 
 ### Performance of HG00733
 
@@ -72,13 +75,10 @@ The benchmarking results can be found at [performance evaluation](https://github
 
 The left panel is the SV size distribution of SVision, the right one is for PAV calls.
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/pav_svision_size_1k_10k.png" alt="PAV different sr" width="80%" height="80%" align=center/>
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/pav_svision_size_1k_10k.png" width="80%" height="80%" align=center/>
 
-#### 2. Performance evaluated at different size scale
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance_on_pavs_diff_size.png" alt="PAV different size" width="80%" height="80%" align=center/>
-
-#### 3. Performance evaluated at different support read
+#### 2. Performance evaluated at different support read
 
 <img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance_on_pavs_diff_sr.png" alt="PAV different sr" width="80%" height="80%" align=center/>
 
