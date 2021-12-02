@@ -39,7 +39,7 @@ Contig alignment with minimap2, key parameters are shown below:
 -x asm20 -m 10000 -z 10000,50 -r 50000 --end-bonus=100 --secondary=no -a --eqx -Y -O 5,56 -E 4,1 -B 5
 ```
 
-HiFi reads are also aligned with minimap2 ```--preset CCS -L 0.1 -c 0```
+HiFi reads are also aligned with minimap2.
 
 ### Calling and benchmarking
 
@@ -61,13 +61,11 @@ HiFi reads are also aligned with minimap2 ```--preset CCS -L 0.1 -c 0```
 bedtools intersect -c -a pav.bed -b svision.bed -f 0.5 -r 
 ```
 
-The benchmarking results can be found at [performance evaluation](https://github.com/xjtu-omics/SVision/wiki/Performance-evaluation) page.
-
 ### Performance of NA12878
 
 #### Evaluating with PAV calls at different SV range
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/NA12878_pav_evaluation.pdf" alt="PAV different sr" width="80%" height="80%" align=center/>
+<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/NA12878_pav_evaluation.pdf" width="80%" height="80%" align=center/>
 
 ### Performance of HG00733
 
