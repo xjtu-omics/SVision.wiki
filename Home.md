@@ -23,9 +23,9 @@ SVision produces three files and GFA file for CSVs with ```--report_graph``` act
 
 1.```sampleName.graph.vcf```: Detect SVs of a given sample (sampleName) in VCF format
 
-2.```sampleName.graph_exactly_match.txt```: Unique CSV graphs under the exact graph topology match criteria
+2.```sampleName.graph_exactly_match.txt```: Identified isomorphic CSV graphs
 
-3.```sampleName.graph_symmetry_match.txt```: Topological symmetric graphs reported by SVision
+3.```sampleName.graph_symmetry_match.txt```: Topological symmetric graphs
 
 4.```CSV.gfa```: The graph representation for each CSV event under ./graph directory
 
