@@ -1,22 +1,22 @@
 # Performance evaluation for SVision
 
-## CSV detection under different support reads
+## Detecting simulated CSVs with different support reads
 
 Support read number are 2, 3, 5 and 8 from left to right figures, respectively.
 
 ### Performance of region match
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/csv_region_match.png" alt="CSV region match" align=center/>
+<div align=left><img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/csv_region_match.png"/></div>
 
 ### Performance of exact match
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/csv_exact_match.png" alt="CSV exact match" align=center/>
+<div align=left><img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/csv_exact_match.png"/></div>
 
 ## SV caller benchmarking with GIAB pipeline
 
 We followed the procedure used in [CuteSV](https://github.com/tjiangHIT/sv-benchmark) to evaluate the detection of simple SVs from HG002. The performance is shown in the figure below.
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/HG002_benchmark.pdf" align=center/>
+<div align=left><img width=50% height=50% src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/HG002_benchmarking.png"/></div>
 
 ## Benchmarking with PAV calls
 
@@ -46,7 +46,8 @@ HiFi reads are also aligned with minimap2.
 #### Process PAV calls
 
 1. We only selected autosome PAV calls to benchmark the performance, where all insertions and deletions are included.
-2. Besides the entire calls, PAV calls are separated by SV length and saved to different BED files, including 100bp, 200bp, 300bp, 400bp, 500bp, 700bp, 1000bp and 6000bp.
+2. PAV calls are used as haploid benchmark and diploid benchmarks. The haploid benchmark is used to evaluate reads alignment based detection, while diploid benchmarks (i.e., H1 and H2) are used to evaluate contig alignment based detection.
+3. For haploid evaluation, PAV calls are separated by SV length and saved to different BED files, including [50,100), [100,300), [300,1000) and [1000,6000).
 
 #### Running SVision
 
@@ -61,22 +62,25 @@ HiFi reads are also aligned with minimap2.
 bedtools intersect -c -a pav.bed -b svision.bed -f 0.5 -r 
 ```
 
-### Performance of NA12878
+### Performance evaluated with NA12878
 
 #### Evaluating with PAV calls at different SV range
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/NA12878_pav_evaluation.pdf" width="80%" height="80%" align=center/>
+This evaluates the detection of haploid PAV benchmark.
 
-### Performance of HG00733
+<div align=left><img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/NA12878_pav_evaluation.png"/></div>
 
-#### 1. SV size distribution
+### Performance evaluated with HG00733
 
-The left panel is the SV size distribution of SVision, the right one is for PAV calls.
+#### 1. Performance evaluated at different support read
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/pav_svision_size_1k_10k.png" width="80%" height="80%" align=center/>
+This evaluates the detection of haploid PAV benchmark.
 
+<div align=left><img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/performance_on_pavs_diff_sr.png"/></div>
 
-#### 2. Performance evaluated at different support read
+#### 2. Diploid SV detection
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance_on_pavs_diff_sr.png" alt="PAV different sr" width="80%" height="80%" align=center/>
+For the diploid comparison, support read number is one for SVision, CuteSV, Sniffles and pbsv, while SVIM-ASM is specifically designed for contig SV detection and run with default settings.
+
+<div align=left><img width=50% height=50% src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/HG00733_pav_diploid_benchmarking.png"/></div>
 
