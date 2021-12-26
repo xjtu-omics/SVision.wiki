@@ -37,12 +37,12 @@ chr9	74283222	4	N	<CSV>	0	Covered	END=74283473;SVLEN=251;SVTYPE=INS+INV;SUPPORT=
 SVision classify the graph of each CSV instances by comparing their graph topologies. This requires the ```--graph``` and ```--qname``` parameter activated.
 It will create two text (.txt) file along with the VCF output.
 
-1. ```sample.graph_exactly_match.txt```: Unique graphs for all CSV instances, i.e. graphs of identical structures.
-2. ```sample.graph_symmetry_match.txt```: Topological similar graph found from unique graphs, i.e. isomorphic graphs.
+1. ```sample.graph_exactly_match.txt```: Unique graphs for all CSV instances, i.e. isomorphic graphs.
+2. ```sample.graph_symmetry_match.txt```: Symmetric topology graph classified isomorphic graph.
 
 Examples of two isomorphic graphs, representing different CSV events of the same type.
 
-<img src="https://github.com/xjtu-omics/SVision/blob/master/supports/example_isomorphic_graphs.png" alt="identical CSV graph" width="30%" height="30%" align=center/>
+<div align=left><img width=30% height=30% src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/example_isomorphic_graphs.png"/></div>
 
 ### Graph format
 
