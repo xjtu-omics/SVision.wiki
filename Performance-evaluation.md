@@ -1,17 +1,5 @@
 # Performance evaluation for SVision
 
-## Detecting simulated CSVs with different support reads
-
-Support read number are 2, 3, 5 and 8 from left to right figures, respectively.
-
-### Performance of region match
-
-<div align=left><img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/csv_region_match.png"/></div>
-
-### Performance of exact match
-
-<div align=left><img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/csv_exact_match.png"/></div>
-
 ## SV caller benchmarking with GIAB pipeline
 
 We followed the procedure used in [CuteSV](https://github.com/tjiangHIT/sv-benchmark) to evaluate the detection of simple SVs from HG002. The performance is shown in the figure below.
