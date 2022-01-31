@@ -11,6 +11,33 @@ Additional performance comparison of SVision is listed in [Performance evaluatio
 
 # Running SVision
 
+### Optional parameters
+
+|Parameter|Description|Default|
+|--|--|--|
+|-t|Number of threads | 1|
+|-s|Minimum support read number required for SV calling | 5|
+|-c|Specific region or chromosome to detect|Whole genome|
+|--hash|Activate local realignment for unmapped sequence| False|
+|--cluster|Clusters calls that might occur together | False|
+|--qname|Report support read names for each SV call | False|
+|--graph|Report graph for each CSV call | False|
+|--contig| Activate contig mode | False|
+|--min_mapq| Minimum mapping quality of reads to consider|10|
+|--min_sv_size| Minimum SV size to detect | 50|
+|--max_sv_size| Maximum SV size to detect | 1Mbp|
+|--window_size| The sliding window size of processing BAM file| 10Mbp|
+|--partition_max_distance| Maximum distance between signature partitions| 5Kbp|
+|--cluster_max_distance| Clustering maximum distance for a partition| 0.3|
+|--batch_size| Batch size for CNN prediction model | 128|
+|--min_gt_depth| Minimum reads required for genotyping | 4|
+|--homo_thresh| Minimum variant allele frequency to be called as homozygous| 0.8|
+|--hete_thresh| Minimum variant allele frequency to be called as homozygous| 0.2|
+|--k_size| Size of kmer used in local realignment | 10|
+|--min_accept| Minimum match length for realignment | 50|
+|--max_hash_len| Maximum length of unmapped sequence considered for local realignment | 1Kbp|
+
+
 ### Detection
 
 Please first download [trained model](https://drive.google.com/drive/folders/1j74IN6kPKEx9hy3aENx3zHYPUnyYWGvj?usp=sharing)
@@ -28,6 +55,13 @@ SVision produces three files and GFA file for CSVs with ```--graph``` and ```--q
 3.```sampleName.graph_symmetry_match.txt```: Topological symmetric graphs
 
 4.```CSV.gfa```: The graph representation for each CSV event under ./graph directory
+
+### Detect by region or chromosomes
+
+SVision could detect a specific region or a single chromosome with ```-c``` option.
+* Specific region: *chrom:start-end*
+* Single chromosome: chr1 for GRCh38 or 1 for hg19, depending on your reference file.
+
 
 ### Filtering
 
