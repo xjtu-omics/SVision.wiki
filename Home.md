@@ -13,13 +13,13 @@ Additional performance comparison of SVision is listed in [Performance evaluatio
 
 ### Detection
 
-Please first download the trained model at https://drive.google.com/drive/folders/1j74IN6kPKEx9hy3aENx3zHYPUnyYWGvj?usp=sharing
+Please first download [trained model](https://drive.google.com/drive/folders/1j74IN6kPKEx9hy3aENx3zHYPUnyYWGvj?usp=sharing)
 
 ```
 SVision [parameters] -o <output path> -b <input bam path> -g <reference> -m <model path> -n <sample name>
 ```
 
-SVision produces three files and GFA file for CSVs with ```--report_graph``` activated:
+SVision produces three files and GFA file for CSVs with ```--graph``` and ```--qname``` activated:
 
 1.```sampleName.graph.vcf```: Detect SVs of a given sample (sampleName) in VCF format
 
