@@ -66,7 +66,14 @@ This evaluates the detection of haploid PAV benchmark.
 
 <div align=left><img src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/performance_on_pavs_diff_sr.png"/></div>
 
-#### 2. Diploid SV detection
+
+#### 2. Contig vs. read
+
+We also tested SVision scalability to long-read assemblies for SVs of different length. The performance was under our expectation, where longer read input would improve the detection performance. The number on x-axis is the maximum length of SVs considered in the evaluation, 'All' indicates all events detected by SVision is used in evaluation. 
+
+<div align=left><img src="https://github.com/jiadong324/SVisionUtils/blob/master/supports/HG00733_pav_svision_benchmark.png"/></div>
+
+#### 3. Diploid SV detection
 
 For the diploid comparison, support read number is one for SVision, CuteSV, Sniffles and pbsv, while SVIM-ASM is specifically designed for contig SV detection and run with default settings.
 
