@@ -1,5 +1,11 @@
 # Performance evaluation for SVision
 
+## Validating CSVs in NA12878
+
+Besides visual confirmation of CSVs in NA12878, we further applied [dipcall](https://github.com/lh3/dipcall) and [PAV](https://github.com/EichlerLab/pav) to detect SVs from phased assembly. 
+
+The phased assembly is obtained from [HGSVC recent release](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/release/v1.0/assemblies/20200628_HHU_assembly-results_CCS_v12/assemblies/phased/). We then used default parameters to run dipcall and PAV, and their calls were compared to 18 visual confirmed CSVs ([results download link](https://docs.google.com/spreadsheets/d/1Fu6zKxPqnb1tRyvccz6B0lMCPeAuH8aq/edit?usp=sharing&ouid=105618683499923934043&rtpof=true&sd=true)).
+
 ## Trio analysis of CSVs in HG00733
 
 Except the validation introduced in the paper, we further added trio analysis to show the Mendelian error of 80 CSVs detected by SVision.
