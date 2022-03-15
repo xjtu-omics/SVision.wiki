@@ -2,7 +2,66 @@
 
 ## SV caller benchmarking with GIAB pipeline
 
-We followed the procedure used in [CuteSV](https://github.com/tjiangHIT/sv-benchmark) to evaluate the detection of simple SVs from HG002. The performance is shown in the figure below.
+We followed the procedure used in [CuteSV Supplementary Note](https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-020-02107-y/MediaObjects/13059_2020_2107_MOESM1_ESM.docx) to evaluate the detection of simple SVs from HG002. 
+
+### Alignment
+
+#### pbmm2
+
+```
+pbmm2 index reference.fa reference.mmi
+pbmm2 align reference.mmi reads.fa HG002.pbmm2.bam --sort --rg '@RG\tID:HG002' --sample HG002
+```
+#### Downsampling
+
+```
+samtools view -Sb -s ratio HG002.pbmm2.bam > HG002.pbmm2.subset.bam
+samtools index HG002.pbmm2.subset.bam
+```
+
+### Calling
+
+#### CuteSV
+
+```
+# For ONT reads
+cuteSV HG002.pbmm2.ont.bam HG002.cutesv.ont.vcf ./workdir -l 50 --max_cluster_bias_INS 100 --diff_ratio_merging_INS 0.3 --max_cluster_bias_DEL 100 --diff_ratio_fitering_DEL 0.3
+
+# For HiFi reads
+cuteSV HG002.pbmm2.hifi.bam HG002.cutesv.hifi.vcf ./workdir -l 50 --max_cluster_bias_INS 1000 --diff_ratio_merging_INS 0.9 --max_cluster_bias_DEL 1000 --diff_ratio_fitering_DEL 0.5
+```
+
+#### Sniffles
+
+```
+sniffles -l 50 -m HG002.pbmm2.ont.bam -v ./HG002.sniffles.ont.vcf --genotype
+sniffles -l 50 -m HG002.pbmm2.hifi.bam -v ./HG002.sniffles.hifi.vcf --genotype
+```
+
+#### pbsv
+
+```
+pbsv discover HG002.pbmm2.bam ./sigs.svsig.gz
+pbsv call referece.fa ./sigs.svsig.gz HG002.pbsv.vcf
+```
+
+#### SVIM
+
+```
+svim alignment --min_sv_size 50 ./workdir HG002.pbmm2.bam reference.fa
+
+cat {workdir/final_results.vcf} | awk '{ if($1 ~ /^#/) { print $0 } else { if($5=="<DEL>" || $5=="<INS>") { print $0 }}}' | grep -v 'SUPPORT=1;\|SUPPORT=2;\|SUPPORT=3;\|SUPPORT=4;\|SUPPORT=5;\|SUPPORT=6;\|SUPPORT=7;\|SUPPORT=8;\|SUPPORT=9;' | sed 's/DUP:INT/INS/g' | sed 's/DUP:TANDEM/INS/g' > HG002.svim.vcf
+
+```
+
+### Truvari evaluation
+
+```
+bgzip HG002.tools.vcf && tabix HG002.tools.vcf.gz
+truvari -f reference.fa -b HG002_SVs_Tier1_v0.6.vcf.gz --includebed HG002_SVs_Tier1_v0.6.bed -o tools_truvari --passonly --giabreport -r 1000 -p 0.00 -c HG002.tools.vcf.gz
+```
+
+The performance is shown in the figure below.
 
 <div align=left><img width=50% height=50% src="https://github.com/xjtu-omics/SVision/blob/master/supports/performance/HG002_benchmarking.png"/></div>
 
