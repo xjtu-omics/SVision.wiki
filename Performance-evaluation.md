@@ -8,7 +8,7 @@ The HiFi data of HG00732 and HG00731 could be downloaded from HGSVC ftp site.
 
 #### Detecting with SVision
 
-We applied the same parameters as we did for HG00733 to align and call SVs from HG00732 ([VCF link](https://drive.google.com/file/d/1zW0s4fssKo8LMzLLAz1ZtgIeW47szPzP/view?usp=sharing)) and HG00731 ([VCF link](https://drive.google.com/file/d/1xuNDQWiexFB0FJl-ID_QTKk-fdsDue3X/view?usp=sharing)). This analysis suggests a Mendelian error rate of 1.25% for the trio.
+We applied the same parameters as we did for HG00733 to align and call SVs from HG00732 ([VCF download link](https://drive.google.com/file/d/1zW0s4fssKo8LMzLLAz1ZtgIeW47szPzP/view?usp=sharing)) and HG00731 ([VCF download link](https://drive.google.com/file/d/1xuNDQWiexFB0FJl-ID_QTKk-fdsDue3X/view?usp=sharing)). This analysis ([trio detection summary download link](https://docs.google.com/spreadsheets/d/1RcFxOJ6_IhZHr5sN17iVf2TnTvHE5tE0/edit?usp=sharing&ouid=105618683499923934043&rtpof=true&sd=true)) suggests a Mendelian error rate of 1.25% for the trio.
 
 |  HG00731 | HG00732  | HG00733  | Count  |
 |---|---|---|---|
