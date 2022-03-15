@@ -1,5 +1,23 @@
 # Performance evaluation for SVision
 
+## Trio analysis of CSVs in HG00733
+
+Except the validation introduced in the paper, we further added trio analysis to show the Mendelian error of 80 CSVs detected by SVision.
+
+The HiFi data of HG00732 and HG00731 could be downloaded from HGSVC ftp site.
+
+#### Detecting with SVision
+
+We applied the same parameters as we did for HG00733 to align and call SVs from HG00732 ([VCF link](https://drive.google.com/file/d/1zW0s4fssKo8LMzLLAz1ZtgIeW47szPzP/view?usp=sharing)) and HG00731 ([VCF link](https://drive.google.com/file/d/1xuNDQWiexFB0FJl-ID_QTKk-fdsDue3X/view?usp=sharing)). This analysis suggests a Mendelian error rate of 1.25% for the trio.
+
+|  HG00731 | HG00732  | HG00733  | Count  |
+|---|---|---|---|
+|1   | 1  |1   | 40  |
+|1   |0   | 1  |  18 |
+|0   | 1  | 1  | 21  |
+|0   | 0  | 1  | 1  |
+
+
 ## SV caller benchmarking with GIAB pipeline
 
 We followed the procedure used in [CuteSV Supplementary Note](https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-020-02107-y/MediaObjects/13059_2020_2107_MOESM1_ESM.docx) to evaluate the detection of simple SVs from HG002. 
