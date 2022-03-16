@@ -4,15 +4,15 @@
 
 Besides visual confirmation of CSVs in NA12878, we further applied [dipcall](https://github.com/lh3/dipcall) and [PAV](https://github.com/EichlerLab/pav) to detect SVs from phased assembly. 
 
-The phased assembly is obtained from [HGSVC recent release](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/release/v1.0/assemblies/20200628_HHU_assembly-results_CCS_v12/assemblies/phased/). We then used default parameters to run dipcall and PAV, and their calls were compared to 18 visual confirmed CSVs ([results download link](https://docs.google.com/spreadsheets/d/1Fu6zKxPqnb1tRyvccz6B0lMCPeAuH8aq/edit?usp=sharing&ouid=105618683499923934043&rtpof=true&sd=true)).
+The phased assembly is obtained from [HGSVC recent release](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/release/v1.0/assemblies/20200628_HHU_assembly-results_CCS_v12/assemblies/phased/). We then used default parameters to run dipcall and PAV, and their calls were compared to 18 visual confirmed CSVs ([results download link](https://docs.google.com/spreadsheets/d/1Fu6zKxPqnb1tRyvccz6B0lMCPeAuH8aq/edit?usp=sharing&ouid=105618683499923934043&rtpof=true&sd=true)) used in performance evaluation.
 
 ## Trio analysis of CSVs in HG00733
 
 Except the validation introduced in the paper, we further added trio analysis to show the Mendelian error of 80 CSVs detected by SVision.
 
-The HiFi data of HG00732 and HG00731 could be downloaded from HGSVC ftp site.
+The HiFi data of [HG00732](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20200722_PUR_PacBio_HG00732_HiFi/) and [HG00731](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC2/working/20190925_PUR_PacBio_HiFi/) could be downloaded from HGSVC ftp site.
 
-#### Detecting with SVision
+### Detecting with SVision
 
 We applied the same parameters as we did for HG00733 to align and call SVs from HG00732 ([VCF download link](https://drive.google.com/file/d/1zW0s4fssKo8LMzLLAz1ZtgIeW47szPzP/view?usp=sharing)) and HG00731 ([VCF download link](https://drive.google.com/file/d/1xuNDQWiexFB0FJl-ID_QTKk-fdsDue3X/view?usp=sharing)). This analysis ([trio detection summary download link](https://docs.google.com/spreadsheets/d/1RcFxOJ6_IhZHr5sN17iVf2TnTvHE5tE0/edit?usp=sharing&ouid=105618683499923934043&rtpof=true&sd=true)) suggests a Mendelian error rate of 1.25% for the trio.
 
