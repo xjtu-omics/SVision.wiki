@@ -32,6 +32,23 @@ chr9	74283222	4	N	<CSV>	0	Covered	END=74283473;SVLEN=251;SVTYPE=INS+INV;SUPPORT=
 
 ## CSV graph 
 
+### Graph structure and biological description
+
+Here we listed frequent CSV types detected by SVision. In addition, SVision identifies complex insertions of different structures, containing more than two insertion nodes. These complex insertion events are not included in this table because they are difficult to describe biologically. 
+
+| Graph nodes | Graph links | Biological description|
+|--|--|--|
+|S:2,I1,D:1 |S0+I0-,I0-S1+ |Inverted duplicate of a genomic segment representing by the insertion node |
+|S:4|S0+S2-,S2-S3+ | Deletion associated with 3' or 5' inversion |
+|S:4,I:1 | S0+S2-,S2-I0+,I0+S3+| Deletion associated with 5' inversion and insertion|
+|S:5| S0+S2-,S2-S4+ | Two deletions with inverted or non-inverted spacer segment|
+|S:3,I:1,D:1 | S0+I0-,I0-S2+ | Deletion associated with insertion, where the inserted sequence is a distal inverted duplicated genomic segment|
+|S:3,I:1,D:1 |S0+I0+,I0+S2+ | Deletion associated with insertion, where the inserted sequence is a distal duplicated genomic segment |
+|S:2,I:2,D:2 |S0+I0-,I0-I1+,I1+S1+ | A complex insertion consisting of an inverted duplication and a dispersed duplication |
+|S:2,I:2,D:1 |S0+I0+,I0+I1-,I1-S1+ | A complex insertion contains a tandem inverted duplication at 3' end |
+|S:2,I:2,D:1 |S0+I0-,I0-I1+,I1+S1+ | A complex insertion contains a tandem inverted duplication at 5' end |
+
+
 ### CSV graph comparison
 
 SVision classify the graph of each CSV instances by comparing their graph topologies. This requires the ```--graph``` and ```--qname``` parameter activated.
