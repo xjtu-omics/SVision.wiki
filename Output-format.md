@@ -38,7 +38,7 @@ Here we listed frequent CSV types detected by SVision. In addition, SVision iden
 
 | Graph nodes | Graph links | Biological description|
 |--|--|--|
-|S:2,I1,D:1 |S0+I0-,I0-S1+ |Inverted duplicate of a genomic segment representing by the insertion node |
+|S:2,I1,D:1|S0+I0-,I0-S1+ |Inverted duplicate of a genomic segment representing by the insertion node |
 |S:4|S0+S2-,S2-S3+ | Deletion associated with 3' or 5' inversion |
 |S:4,I:1 | S0+S2-,S2-I0+,I0+S3+| Deletion associated with 5' inversion and insertion|
 |S:5| S0+S2-,S2-S4+ | Two deletions with inverted or non-inverted spacer segment|
