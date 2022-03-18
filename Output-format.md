@@ -14,14 +14,18 @@ Filters used in the output.
 
 ```Clustered```: SV is partially spanned by long-reads, but can be spanned through reads clusters.
 
-We add extra attributes in the ```INFO``` column of VCF format for SVision detected structural variants.
+We add extra attributes in the ```INFO``` column of VCF format for SVision detected complex structural variants.
 
 ```BRPKS```: The CNN recognized internal structure of CSVs through tMOR.
 
 ```GraphID```: The graph index used to indicate the graph structure, which requires ```--graph``` and is obtained by calculating isomorphic graphs. 
 The ID for simple SVs is -1. 
 
-```GraphBRPKS```: The breakpoint induced from CSV graph, which requires ```--graph``` and is not applicable to events of 'GraphID=-1' 
+```GFA_FILE_ID```: File name of CSV corresponding GFA file.
+
+```GFA_S```: Nodes contained in a CSV graph represented based on GFA format.
+
+```GFA_L```: Links contained in a CSV graph represented based on GFA format
 
 
 Example of a SVision CSV call from the demo data
