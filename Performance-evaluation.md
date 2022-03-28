@@ -8,6 +8,8 @@ To examine the impact of known SVs, we evaluate the performance of SVision on HG
 
 There are [12,745 passed HG002 SVs](https://github.com/jiadong324/SVisionUtils/blob/master/supports/HG002_SVs_Tier1_v0.6.pass.bed), and they are based on hg19 coordinate system. Since our training set is obtained on GRCh38, we lifted over the passed HG002 SVs and obtained 12,683 SVs. We then use bedtools to test the overlaps between our training set and [12,683 HG002 SVs](https://github.com/jiadong324/SVisionUtils/blob/master/supports/HG002_SVs_Tier1_v0.6.pass.hg38.bed).
 
+The performance of using different training sets are shown below:
+
 |  Training set | Precision  | Recall  | F1  |
 |---|---|---|---|
 |All SVs   | 0.9469  |0.8594   | 0.9011  |
