@@ -1,5 +1,19 @@
 # Performance evaluation for SVision
 
+## Training with different training sets
+
+To examine the impact of known SVs, we evaluate the performance of SVision on HG002 with two different training sets:
+1. Original training SVs
+2. SVs outside of HG002 passed SVs. The passed SVs are used because the Truvari evaluates with ```--passonly``` option.
+
+There are [12,745 passed HG002 SVs](https://github.com/jiadong324/SVisionUtils/blob/master/supports/HG002_SVs_Tier1_v0.6.pass.bed), and they are based on hg19 coordinate system. Since our training set is obtained on GRCh38, we lifted over the passed HG002 SVs and obtained 12,683 SVs. We then use bedtools to test the overlaps between our training set and [12,683 HG002 SVs](https://github.com/jiadong324/SVisionUtils/blob/master/supports/HG002_SVs_Tier1_v0.6.pass.hg38.bed).
+
+|  Training set | Precision  | Recall  | F1  |
+|---|---|---|---|
+|All SVs   | 0.9469  |0.8594   | 0.9011  |
+|SVs outside HG002   | 0.9465  |0.8594   | 0.9009  |
+
+
 ## Validating CSVs in NA12878
 
 Besides visual confirmation of CSVs in NA12878, we further applied [dipcall](https://github.com/lh3/dipcall) and [PAV](https://github.com/EichlerLab/pav) to detect SVs from phased assembly. 
