@@ -11,32 +11,6 @@ Additional performance comparison of SVision is listed in [Performance evaluatio
 
 # Running SVision
 
-### Optional parameters
-
-|Parameter|Description|Default|
-|--|--|--|
-|-t|Number of threads | 1|
-|-s|Minimum support read number required for SV calling | 5|
-|-c|Specific region or chromosome to detect|Whole genome|
-|--hash|Activate local realignment for unmapped sequence| False|
-|--cluster|Clusters calls that might occur together | False|
-|--qname|Report support read names for each SV call | False|
-|--graph|Report graph for each CSV call | False|
-|--contig| Activate contig mode | False|
-|--min_mapq| Minimum mapping quality of reads to consider|10|
-|--min_sv_size| Minimum SV size to detect | 50|
-|--max_sv_size| Maximum SV size to detect | 1Mbp|
-|--window_size| The sliding window size of processing BAM file| 10Mbp|
-|--partition_max_distance| Maximum distance between signature partitions| 5Kbp|
-|--cluster_max_distance| Clustering maximum distance for a partition| 0.3|
-|--batch_size| Batch size for CNN prediction model | 128|
-|--min_gt_depth| Minimum reads required for genotyping | 4|
-|--homo_thresh| Minimum variant allele frequency to be called as homozygous| 0.8|
-|--hete_thresh| Minimum variant allele frequency to be called as homozygous| 0.2|
-|--k_size| Size of kmer used in local realignment | 10|
-|--min_accept| Minimum match length for realignment | 50|
-|--max_hash_len| Maximum length of unmapped sequence considered for local realignment | 1Kbp|
-
 
 ### Detection
 
@@ -62,10 +36,35 @@ SVision could detect a specific region or a single chromosome with ```-c``` opti
 * Specific region: *chrom:start-end*
 * Single chromosome: chr1 for GRCh38 or 1 for hg19, depending on your reference file.
 
-
 ### Filtering
 
 Please visit [SVisionUtil](https://github.com/jiadong324/SVisionUtils) for support scripts and HG00733 whole genome calls used in this study. 
+
+### Optional parameters
+
+|Parameter|Description|Default|
+|--|--|--|
+|-t|Number of threads | 1|
+|-s|Minimum support read number required for SV calling | 5|
+|-c|Specific region or chromosome to detect|Whole genome|
+|--hash|Activate local realignment for unmapped sequence| False|
+|--qname|Report support read names for each SV call | False|
+|--graph|Report graph for each CSV call | False|
+|--contig| Activate contig mode | False|
+|--min_mapq| Minimum mapping quality of reads to consider|10|
+|--min_sv_size| Minimum SV size to detect | 50|
+|--max_sv_size| Maximum SV size to detect | 1Mbp|
+|--window_size| The sliding window size of processing BAM file| 10Mbp|
+|--partition_max_distance| Maximum distance between signature partitions| 5Kbp|
+|--cluster_max_distance| Clustering maximum distance for a partition| 0.3|
+|--batch_size| Batch size for CNN prediction model | 128|
+|--min_gt_depth| Minimum reads required for genotyping | 4|
+|--homo_thresh| Minimum variant allele frequency to be called as homozygous| 0.8|
+|--hete_thresh| Minimum variant allele frequency to be called as homozygous| 0.2|
+|--k_size| Size of kmer used in local realignment | 10|
+|--min_accept| Minimum match length for realignment | 50|
+|--max_hash_len| Maximum length of unmapped sequence considered for local realignment | 1Kbp|
+
 
 # Output format
 Please refer [output format](https://github.com/xjtu-omics/SVision/wiki/Output-format) page for all results produced by SVision.
