@@ -47,7 +47,7 @@ Please visit [SVisionUtil](https://github.com/jiadong324/SVisionUtils) for suppo
 |-t|Number of threads | 1|
 |-s|Minimum support read number required for SV calling | 5|
 |-c|Specific region or chromosome to detect|Whole genome|
-|--hash|Activate local realignment for unmapped sequence| False|
+|--hash|Activate local realignment for unmapped sequence (Experimental)| False|
 |--qname|Report support read names for each SV call | False|
 |--graph|Report graph for each CSV call | False|
 |--contig| Activate contig mode | False|
